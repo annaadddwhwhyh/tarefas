@@ -26,7 +26,7 @@ Ana Lourenço, n.º 20251167
 1. Descarregar o projeto e entrar na pasta:
 
 ```
-git clone LINK_DO_REPOSITORIO tarefas
+git clone https://github.com/annaadddwhwhyh/tarefas.git
 cd tarefas
 ```
 
