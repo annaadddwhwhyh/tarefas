@@ -15,9 +15,21 @@ class TarefaController extends Controller
         // Só aceita 'status'; qualquer outra coisa ordena por data
         $ordenar = $request->input('ordenar') == 'status' ? 'status' : 'data_fim';
 
-        $tarefas = Tarefa::where('user_id', auth()->id())->orderBy($ordenar)->get();
+        // Só filtra se o status for um dos três; senão mostra todas
+        $filtro = $request->input('status');
+        if (! in_array($filtro, ['pendente', 'em andamento', 'concluída'])) {
+            $filtro = null;
+        }
 
-        return view('tarefas.index', compact('tarefas', 'ordenar'));
+        $consulta = Tarefa::where('user_id', auth()->id());
+
+        if ($filtro) {
+            $consulta->where('status', $filtro);
+        }
+
+        $tarefas = $consulta->orderBy($ordenar)->get();
+
+        return view('tarefas.index', compact('tarefas', 'ordenar', 'filtro'));
     }
 
     /**

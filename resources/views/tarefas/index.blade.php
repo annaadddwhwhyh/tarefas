@@ -11,11 +11,21 @@
 
         <p class="mt-6 text-gray-600">
             Ordenar por:
-            <a href="{{ route('tarefas.index', ['ordenar' => 'data_fim']) }}" class="ml-2 {{ $ordenar == 'data_fim' ? 'font-bold text-indigo-600' : '' }}">Data</a>
-            <a href="{{ route('tarefas.index', ['ordenar' => 'status']) }}" class="ml-2 {{ $ordenar == 'status' ? 'font-bold text-indigo-600' : '' }}">Status</a>
+            <a href="{{ route('tarefas.index', ['ordenar' => 'data_fim', 'status' => $filtro]) }}" class="ml-2 {{ $ordenar == 'data_fim' ? 'font-bold text-indigo-600' : '' }}">Data</a>
+            <a href="{{ route('tarefas.index', ['ordenar' => 'status', 'status' => $filtro]) }}" class="ml-2 {{ $ordenar == 'status' ? 'font-bold text-indigo-600' : '' }}">Status</a>
         </p>
 
-        @if ($tarefas->isEmpty())
+        <p class="mt-2 text-gray-600">
+            Mostrar:
+            <a href="{{ route('tarefas.index', ['ordenar' => $ordenar]) }}" class="ml-2 {{ $filtro == null ? 'font-bold text-indigo-600' : '' }}">Todas</a>
+            @foreach (['pendente' => 'Pendentes', 'em andamento' => 'Em andamento', 'concluída' => 'Concluídas'] as $valor => $texto)
+                <a href="{{ route('tarefas.index', ['ordenar' => $ordenar, 'status' => $valor]) }}" class="ml-2 {{ $filtro == $valor ? 'font-bold text-indigo-600' : '' }}">{{ $texto }}</a>
+            @endforeach
+        </p>
+
+        @if ($tarefas->isEmpty() && $filtro)
+            <p class="mt-6 text-gray-600">Não há tarefas com este status.</p>
+        @elseif ($tarefas->isEmpty())
             <p class="mt-6 text-gray-600">Ainda não tens tarefas. 🎉</p>
         @else
             <table class="w-full mt-6 bg-white rounded shadow">
@@ -32,7 +42,7 @@
                         <tr class="border-b">
                             <td class="p-3">{{ $tarefa->titulo }}</td>
                             <td class="p-3">{{ $tarefa->data_fim }}</td>
-                            <td class="p-3">{{ $tarefa->status }}</td>
+                            <td class="p-3"><x-etiqueta :status="$tarefa->status" /></td>
                             <td class="p-3">
                                 <a href="{{ route('tarefas.edit', $tarefa->id) }}" class="text-indigo-600">Editar</a>
                             

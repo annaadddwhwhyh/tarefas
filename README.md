@@ -11,6 +11,7 @@ Ana Lourenço, n.º 20251167
 - Criar, listar, editar e apagar tarefas
 - Cada tarefa tem título, descrição, data de fim e status (pendente, em andamento, concluída)
 - Ordenar a lista por data ou por status
+- Filtrar a lista por status, com etiquetas de cores
 - Validação dos formulários
 - Cada utilizador vê apenas as suas tarefas
 - O administrador vê as tarefas de todos os utilizadores

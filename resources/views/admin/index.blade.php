@@ -19,7 +19,7 @@
                         <td class="p-3">{{ $tarefa->user->name }}</td>
                         <td class="p-3">{{ $tarefa->titulo }}</td>
                         <td class="p-3">{{ $tarefa->data_fim }}</td>
-                        <td class="p-3">{{ $tarefa->status }}</td>
+                        <td class="p-3"><x-etiqueta :status="$tarefa->status" /></td>
                     </tr>
                 @endforeach
             </tbody>
